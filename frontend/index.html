@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FeelGood AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <main>
+    <header class="hero">
+      <div class="blob" aria-hidden="true"><i></i><i></i><b></b></div>
+      <h1>FeelGood AI</h1>
+      <p class="sub">Understand your digital habits. Discover your wellbeing.</p>
+      <p>Tell us about your routine, studies and social media use, and a model will estimate a mental health score. No
+        judgement, and no diagnosis.</p>
+      <button type="button" class="btn" id="start">Start your assessment</button>
+    </header>
+
+    <section class="card" id="assessment">
+      <p id="stepText" aria-live="polite"></p>
+      <progress id="progress" max="4" value="1" aria-label="Assessment progress"></progress>
+      <form id="form" novalidate>
+        <fieldset class="step">
+          <legend tabindex="-1">About you</legend>
+          <label>Age<input name="age" type="number" min="10" max="100" step="1" required></label>
+          <div class="group" role="radiogroup" aria-label="Gender">
+            <span>Gender</span>
+            <div class="choices">
+              <label><input type="radio" name="gender" value="Male" required><span>Male</span></label>
+              <label><input type="radio" name="gender" value="Female"><span>Female</span></label>
+            </div>
+          </div>
+          <label>Country<select name="country" required
+              data-options="Pakistan,India,USA,Canada,Australia,UK,Germany,Mexico,Turkey,France,Other"></select></label>
+          <label>Academic level<select name="academic_level" required
+              data-options="Undergraduate,Graduate,High School"></select></label>
+        </fieldset>
+
+        <fieldset class="step" hidden>
+          <legend tabindex="-1">Social media habits</legend>
+          <label>Most used platform<select name="most_used_platform" required
+              data-options="Facebook,LinkedIn,Instagram,Snapchat,Twitter,YouTube,TikTok,LINE,KakaoTalk,VKontakte,WhatsApp,WeChat"></select></label>
+          <label>Main purpose<select name="purpose_of_use" required
+              data-options="Networking,Education,Entertainment,News"></select></label>
+          <label>Average daily usage (hours)<input name="avg_daily_usage_hours" type="number" min="0" max="24"
+              step="any" required><small>This model accepts 6 to 24 hours.</small></label>
+          <label>Phone unlocks per day<input name="daily_unlocks" type="number" min="0" step="1" required></label>
+        </fieldset>
+
+        <fieldset class="step" hidden>
+          <legend tabindex="-1">Your daily routine</legend>
+          <label>Study hours per day<input name="study_hours" type="number" min="0" max="24" step="any"
+              required></label>
+          <label>Physical activity (hours per day)<input name="physical_activity_hours" type="number" min="0" max="24"
+              step="any" required></label>
+          <label>Sleep per night (hours)<input name="sleep_hours_per_night" type="number" min="0" max="24" step="any"
+              required></label>
+        </fieldset>
+
+        <fieldset class="step" hidden>
+          <legend tabindex="-1">How stressed do you feel?</legend>
+          <div class="choices" role="radiogroup" aria-label="Stress level">
+            <label><input type="radio" name="stress_level" value="Low" required><span>Low</span></label>
+            <label><input type="radio" name="stress_level" value="Medium"><span>Medium</span></label>
+            <label><input type="radio" name="stress_level" value="High"><span>High</span></label>
+            <label><input type="radio" name="stress_level" value="Very High"><span>Very high</span></label>
+          </div>
+        </fieldset>
+
+        <p class="error" id="formError" role="alert" hidden></p>
+        <nav>
+          <button type="button" class="btn ghost" id="prev">Previous</button>
+          <button type="submit" class="btn" id="next">Next</button>
+        </nav>
+      </form>
+    </section>
+
+    <section class="card result" id="result" hidden>
+      <h2 tabindex="-1">Your assessment result</h2>
+      <p>Predicted mental health score</p>
+      <div class="gauge" id="gauge"><output id="score"></output></div>
+      <p><small>The ring shows where this falls between 3.6 and 9.4, the lowest and highest values this model can
+          produce.</small></p>
+      <p>Thank you for taking a moment to check in with yourself. This is a model's estimate, not a clinical diagnosis.
+        If you've been finding things hard, talking with someone you trust or a counsellor can help.</p>
+      <button type="button" class="btn" id="again">Take assessment again</button>
+    </section>
+  </main>
+  <footer>FeelGood AI, a student wellbeing project.</footer>
+  <script src="script.js"></script>
+</body>
+
+</html>
